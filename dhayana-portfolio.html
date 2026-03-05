@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhayana Narayanan — Data Scientist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f0e8;
+    --cream: #ede8da;
+    --rose: #c8715a;
+    --rose-light: #e8a090;
+    --sage: #6b8f71;
+    --gold: #c9a84c;
+    --muted: #7a7065;
+    --border: #d4cfc3;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--rose);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.25s ease;
+    mix-blend-mode: multiply;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-left {
+    padding: 60px 50px 60px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--border);
+    position: relative;
+    z-index: 2;
+  }
+
+  .header-right {
+    padding: 60px 70px 60px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+  }
+
+  .header-right::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(200,113,90,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .nav-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-top: auto;
+  }
+
+  .hero-name .line-italic {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-tagline {
+    margin-top: 28px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 320px;
+    font-weight: 300;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 30px;
+    margin-top: 50px;
+  }
+
+  .hero-meta-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .hero-meta-item span {
+    display: block;
+    color: var(--ink);
+    font-size: 13px;
+    letter-spacing: 0;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  /* Decorative big number */
+  .header-right .deco-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 180px;
+    line-height: 1;
+    color: rgba(14,14,14,0.04);
+    position: absolute;
+    top: 40px; right: -20px;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  .scroll-hint {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .scroll-hint::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--border);
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .contact-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .contact-links a::before {
+    content: '→';
+    color: var(--rose);
+    font-size: 13px;
+  }
+
+  .contact-links a:hover { color: var(--ink); }
+
+  /* ---- SECTIONS ---- */
+  section {
+    padding: 100px 70px;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: var(--rose);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 58px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 60px;
+  }
+
+  /* ---- ABOUT ---- */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #3a3530;
+    margin-bottom: 20px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 10px;
+  }
+
+  .skill-cell {
+    background: var(--cream);
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+  }
+
+  .skill-cell-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .skill-cell-items {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  /* ---- EXPERIENCE ---- */
+  #experience {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  #experience .section-label { color: var(--rose-light); }
+  #experience .section-label::after { background: var(--rose-light); }
+  #experience .section-title { color: var(--paper); }
+
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(245,240,232,0.1);
+    transition: background 0.2s;
+  }
+
+  .exp-item:first-child { border-top: 1px solid rgba(245,240,232,0.1); }
+
+  .exp-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--rose-light);
+    text-transform: uppercase;
+  }
+
+  .exp-company {
+    font-size: 12px;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--paper);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .exp-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.6);
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .exp-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid rgba(245,240,232,0.15);
+    color: rgba(245,240,232,0.5);
+  }
+
+  /* ---- RESEARCH ---- */
+  #research {
+    background: var(--cream);
+  }
+
+  .research-card {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    padding: 50px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .research-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--rose);
+  }
+
+  .research-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 100px;
+    color: rgba(200,113,90,0.08);
+    line-height: 1;
+    position: absolute;
+    right: 30px; bottom: -10px;
+  }
+
+  .research-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  .research-title em { color: var(--rose); font-style: italic; }
+
+  .research-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .research-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 30px;
+  }
+
+  .stat-box {
+    background: var(--cream);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--rose);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .research-desc {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #4a4540;
+  }
+
+  .research-bullets {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .research-bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    color: #5a5550;
+    line-height: 1.6;
+  }
+
+  .research-bullet::before {
+    content: '◆';
+    color: var(--rose);
+    font-size: 7px;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  /* ---- PROJECTS ---- */
+  #projects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  #projects > .projects-header {
+    grid-column: 1 / -1;
+    background: var(--paper);
+    padding: 80px 70px 50px;
+  }
+
+  .project-card {
+    background: var(--paper);
+    padding: 40px 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: background 0.3s;
+    cursor: none;
+  }
+
+  .project-card:hover { background: var(--cream); }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--rose);
+    letter-spacing: 0.2em;
+  }
+
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .project-desc {
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .project-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ---- EDUCATION ---- */
+  #education {
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  #education .section-label { color: var(--gold); }
+  #education .section-label::after { background: var(--gold); }
+  #education .section-title { color: var(--paper); }
+
+  .edu-item {
+    padding: 40px;
+    border: 1px solid rgba(245,240,232,0.1);
+    position: relative;
+  }
+
+  .edu-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 60px; height: 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    border-right: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    line-height: 1.2;
+    color: var(--paper);
+    margin-bottom: 8px;
+  }
+
+  .edu-school {
+    font-size: 13px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .edu-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(245,240,232,0.35);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .edu-notes {
+    font-size: 12px;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.5);
+  }
+
+  /* ---- CERTS ---- */
+  #certs {
+    padding: 80px 70px;
+  }
+
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .cert-item {
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .cert-item:hover {
+    border-color: var(--rose);
+    background: var(--cream);
+  }
+
+  .cert-name {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .cert-issuer {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 50px 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .footer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    background: var(--rose);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s;
+    cursor: none;
+  }
+
+  .footer-cta:hover { background: #b56048; }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ---- Animations ---- */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Stagger delays */
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+
+  @media (max-width: 900px) {
+    header { grid-template-columns: 1fr; }
+    .header-left { padding: 40px 30px; border-right: none; }
+    .header-right { padding: 30px 30px 60px; }
+    section { padding: 70px 30px; }
+    #about, #education { grid-template-columns: 1fr; gap: 40px; }
+    #projects { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 10px; }
+    .research-card { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .research-stats { grid-template-columns: 1fr 1fr 1fr; }
+    #projects > .projects-header { padding: 60px 30px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <div class="nav-tag">Portfolio — 2026</div>
+
+    <div>
+      <h1 class="hero-name">
+        Dhayana<br>
+        <span class="line-italic">Narayanan</span>
+      </h1>
+      <p class="hero-tagline">
+        MSc Data Science candidate specializing in machine learning, health informatics, and predictive analytics — bridging rigorous research with impactful real-world applications.
+      </p>
+    </div>
+
+    <div>
+      <div class="hero-meta">
+        <div class="hero-meta-item">Location<span>Kerala, India</span></div>
+        <div class="hero-meta-item">Status<span>Final Year</span></div>
+        <div class="hero-meta-item">Focus<span>ML & Health</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="deco-year">DS</div>
+
+    <div class="scroll-hint">Scroll to explore</div>
+
+    <div class="contact-links">
+      <a href="mailto:dhayana.narayanan@gmail.com">dhayana.narayanan@gmail.com</a>
+      <a href="tel:+918921450937">+91 89214 50937</a>
+      <a href="#">LinkedIn Profile</a>
+      <a href="#">GitHub Portfolio</a>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text fade-in">
+    <div class="section-label">About</div>
+    <h2 class="section-title">Data scientist<br><em style="font-family:'Playfair Display',serif; font-style:italic; color:var(--rose);">with purpose</em></h2>
+    <p>I turn complex datasets into meaningful insight — whether that's predicting bus seat sales across 14 routes, modeling menstrual cycle regularity across 1,660 longitudinal records, or building dashboards that reveal hidden patterns in revenue data.</p>
+    <p>My work lives at the intersection of human health, behavioral data, and machine learning. I'm particularly drawn to personal informatics: systems that help people understand themselves better through their own data.</p>
+    <p>Currently completing my MSc at Amrita Vishwa Vidyapeetham, with a minor in Logistics & Supply Chain Management — and preparing my first research manuscript for journal submission.</p>
+  </div>
+
+  <div class="fade-in delay-2">
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <div class="skill-cell-label">Languages</div>
+        <div class="skill-cell-items">Python · Java · C · R · Dart · Go</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-label">ML & AI</div>
+        <div class="skill-cell-items">Machine Learning · Deep Learning · NLP · Predictive Modeling</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-label">Tools</div>
+        <div class="skill-cell-items">Power BI · Firebase · Flutter · VS Code · NumPy</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-label">Domains</div>
+        <div class="skill-cell-items">Health Informatics · Supply Chain Analytics · Personal Informatics</div>
+      </div>
+      <div class="skill-cell" style="grid-column: 1/-1;">
+        <div class="skill-cell-label">Statistics & Analysis</div>
+        <div class="skill-cell-items">Statistical Modeling · ANOVA · Longitudinal Analysis · Feature Engineering · Regression Forecasting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Where I've<br>built & shipped</h2>
+
+  <div class="exp-list">
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">Apr – Oct 2025</div>
+        <div class="exp-company">Innovative Intern</div>
+      </div>
+      <div>
+        <div class="exp-role">AI & Machine Learning Intern</div>
+        <div class="exp-desc">Developed an extractive text summarization system using NLP techniques. Worked end-to-end on data preprocessing, feature extraction, and model evaluation — gaining deep practical exposure to applied ML workflows in a production environment.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">NLP</span>
+          <span class="exp-tag">Text Summarization</span>
+          <span class="exp-tag">Feature Extraction</span>
+          <span class="exp-tag">Model Evaluation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in delay-1">
+      <div class="exp-meta">
+        <div class="exp-date">May – Jun 2025</div>
+        <div class="exp-company">Launched Global</div>
+      </div>
+      <div>
+        <div class="exp-role">Data Science Intern</div>
+        <div class="exp-desc">Built regression-based forecasting models for bus seat sales across 14 routes. Performed data cleaning, feature engineering, and predictive analysis — delivering actionable insights for scheduling optimization and revenue planning strategy.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Regression</span>
+          <span class="exp-tag">Forecasting</span>
+          <span class="exp-tag">Revenue Analytics</span>
+          <span class="exp-tag">Supply Chain</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in delay-2">
+      <div class="exp-meta">
+        <div class="exp-date">Jun – Jul 2025</div>
+        <div class="exp-company">Main Flow Services</div>
+      </div>
+      <div>
+        <div class="exp-role">Machine Learning Intern</div>
+        <div class="exp-desc">Applied machine learning techniques in a professional services context, building hands-on experience with real-world data challenges and workflow integration.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Machine Learning</span>
+          <span class="exp-tag">Applied ML</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-label">Research</div>
+  <h2 class="section-title">Original work<br><em style="font-family:'Playfair Display',serif; font-style:italic; color:var(--rose);">under review</em></h2>
+
+  <div class="research-card fade-in">
+    <div>
+      <div class="research-year">2025 – 2026 · Manuscript in Preparation</div>
+      <h3 class="research-title"><em>TaskShift:</em> A Cycle-Aware Task Scheduling System for Personal Informatics</h3>
+
+      <div class="research-stats">
+        <div class="stat-box">
+          <span class="stat-num">104</span>
+          <span class="stat-label">Survey N</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">1,660</span>
+          <span class="stat-label">Tracked Cycles</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Cycle Phases</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="research-desc">A pioneering framework that integrates menstrual cycle data with personal productivity scheduling — addressing a gap in personal informatics research that typically ignores biological rhythms in task management.</p>
+      <div class="research-bullets">
+        <div class="research-bullet">Designed a cycle-aware task management framework integrating menstrual phase data with adaptive scheduling algorithms</div>
+        <div class="research-bullet">Conducted cross-sectional survey (N=104) analyzing perceived energy variation across cycle phases using ANOVA</div>
+        <div class="research-bullet">Performed longitudinal analysis of 1,660 self-tracked cycles to study individual-level regularity patterns</div>
+        <div class="research-bullet">Developed rule-based adaptive scheduling algorithm supported by an energy prediction model</div>
+        <div class="research-bullet">Implemented cross-platform mobile app (Flutter + Firebase) with modular three-layer architecture</div>
+      </div>
+    </div>
+    <div class="research-num">01</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<div id="projects">
+  <div class="projects-header">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title">Things I've<br>built</h2>
+  </div>
+
+  <div class="project-card fade-in">
+    <div class="project-num">01</div>
+    <div class="project-name">TaskShift Mobile App</div>
+    <div class="project-desc">Cross-platform productivity and health application implementing cycle-aware task scheduling. Features energy prediction, adaptive rescheduling, and secure Firebase authentication.</div>
+    <div class="project-year">Flutter · Firebase · 2025</div>
+  </div>
+
+  <div class="project-card fade-in delay-1">
+    <div class="project-num">02</div>
+    <div class="project-name">Optimization Techniques in Python</div>
+    <div class="project-desc">Implemented gradient descent and Newton's method from scratch using NumPy for solving complex optimization problems — exploring convergence behavior and numerical stability.</div>
+    <div class="project-year">Python · NumPy · 2024–2025</div>
+  </div>
+
+  <div class="project-card fade-in delay-2">
+    <div class="project-num">03</div>
+    <div class="project-name">Sales & Transaction Dashboard</div>
+    <div class="project-desc">Built interactive Power BI dashboards analyzing revenue trends and customer behavior patterns, delivering actionable business intelligence for stakeholders.</div>
+    <div class="project-year">Power BI · 2024</div>
+  </div>
+
+  <div class="project-card fade-in delay-3">
+    <div class="project-num">04</div>
+    <div class="project-name">AES-Based Encryption System</div>
+    <div class="project-desc">Developed a secure encryption and decryption system using Advanced Encryption Standard (AES) implemented in Java and PHP, with focus on data integrity and security.</div>
+    <div class="project-year">Java · PHP · 2024</div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div>
+    <div class="section-label">Education</div>
+    <h2 class="section-title">Academic<br>foundation</h2>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <div class="edu-item fade-in">
+      <div class="edu-degree">M.Sc. Data Science</div>
+      <div class="edu-school">Amrita Vishwa Vidyapeetham, Coimbatore</div>
+      <div class="edu-period">Jun 2024 – Present</div>
+      <div class="edu-notes">Minor in Logistics & Supply Chain Management. Applied statistical modeling and machine learning for supply chain optimization. Focus on analytics-driven decision making.</div>
+    </div>
+
+    <div class="edu-item fade-in delay-2">
+      <div class="edu-degree">B.Sc. Computer Science</div>
+      <div class="edu-school">Yuvakshetra Institute of Management Studies, Palakkad</div>
+      <div class="edu-period">Aug 2021 – Mar 2024</div>
+      <div class="edu-notes">Coursework in Algorithms, Data Structures, DBMS, and Computer Networks. Programming foundations in Java, C++, and Python.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-label">Certifications</div>
+  <h2 class="section-title">Credentials</h2>
+
+  <div class="certs-grid">
+    <div class="cert-item fade-in">
+      <div class="cert-name">Google Analytics Certification</div>
+      <div class="cert-issuer">United Latino Students Association</div>
+    </div>
+    <div class="cert-item fade-in delay-1">
+      <div class="cert-name">Automated ML: Best Classification Model</div>
+      <div class="cert-issuer">Microsoft Learn · Jan 2026</div>
+    </div>
+    <div class="cert-item fade-in delay-2">
+      <div class="cert-name">Data Science Course</div>
+      <div class="cert-issuer">Launched · May 2025</div>
+    </div>
+    <div class="cert-item fade-in delay-1">
+      <div class="cert-name">Data Science & Analytics</div>
+      <div class="cert-issuer">HP LIFE · Feb 2025</div>
+    </div>
+    <div class="cert-item fade-in delay-2">
+      <div class="cert-name">Software Engineering Job Simulation</div>
+      <div class="cert-issuer">Goldman Sachs · Forage</div>
+    </div>
+    <div class="cert-item fade-in delay-3">
+      <div class="cert-name">Power BI Job Simulation</div>
+      <div class="cert-issuer">PwC · Forage</div>
+    </div>
+    <div class="cert-item fade-in" style="grid-column: 1/-1; max-width: 33.3%;">
+      <div class="cert-name">Data Visualization</div>
+      <div class="cert-issuer">Tata Group · Forage</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Dhayana Narayanan</div>
+  <a href="mailto:dhayana.narayanan@gmail.com" class="footer-cta">Get in touch →</a>
+  <div class="footer-copy">© 2026 · Kerala, India</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .project-card, .cert-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform += ' scale(2)';
+      ring.style.width = '56px';
+      ring.style.height = '56px';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+
+  // Intersection Observer for fade-ins
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
